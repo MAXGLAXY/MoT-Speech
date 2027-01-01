@@ -1,0 +1,52 @@
+codec:
+  kind: mimi
+  checkpoint: ../../../../../pretrained_models/mimi/model.safetensors
+  checkpoint_sha256: "bac7e85083dcded655d24eaadde7e6eea34c0da1b35fa2d284e641bd2b942a5e"
+  sample_rate: 24000
+  hop_length: 1920
+  active_codebooks: 8
+  codebook_size: 2048
+audio_decoder: mimi
+backbone:
+  model_dir: ../../../../../pretrained_models/CosyVoice2-0.5B
+  attn_implementation: sdpa
+local_transformer:
+  layers: 4
+  hidden_size: 512
+  attention_heads: 8
+  ffn_size: 2048
+stop_loss_weight: 0.2
+stop_loss:
+  label_smoothing: 0.0
+  soft_prev_target: 0.0
+  focal_gamma: 0.0
+  focal_window: 0
+cb0_weight: 3.0
+text_context_size: 256
+text_context_heads: 4
+text_context_to_stop: true
+cfg_text_drop_prob: 0.1
+phoneme_ctc:
+  vocab_size: 61
+  layer: 16
+  weight: 0.15
+  dim: 512
+  upsample: 2
+history_corruption:
+  res_prob: 0.15
+  cb0_prob: 0.05
+speaker_conditioning:
+  dim: 192
+  prefix: true
+  adaln: true
+  dropout: 0.1
+  noise_std: 0.02
+frame_group_size: 1
+mask_group_pad: false
+prev_frame_memory: true
+subspace_decouple: true
+sem_dim: 512
+match_pretrained_speech_scale: true
+frame_embedding:
+  mode: native_trainable
+  asset: ../../../../../runs/mimi-12hz/mimi-8codebook.pt

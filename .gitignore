@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv*/
+venv/
+env/
+
+# OS / Editor
+.DS_Store
+._*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Model weights, datasets, runs, audio
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.flac
+*.ogg
+runs/
+data/
+pretrained_models/
+logs/
+*.log
+*.pid
