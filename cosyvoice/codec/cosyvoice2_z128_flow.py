@@ -168,7 +168,7 @@ class CosyVoice2Z128FlowBridge(nn.Module):
     ) -> "CosyVoice2Z128FlowBridge":
         cv2_dir = Path(cv2_dir)
         with open(cv2_dir / "cosyvoice2.yaml", encoding="utf-8") as f:
-            configs = load_hyperpyyaml(f, overrides={"qwen_pretrain_path": str(cv2_dir / "CosyVoice-BlankEN")})
+            configs = load_hyperpyyaml(f, overrides={"llm": None, "hift": None})
         flow = configs["flow"]
         flow.load_state_dict(torch.load(cv2_dir / "flow.pt", map_location="cpu", weights_only=True), strict=True)
         return cls(

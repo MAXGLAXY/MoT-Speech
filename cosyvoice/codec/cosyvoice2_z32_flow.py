@@ -57,7 +57,7 @@ class CosyVoice2Z32FlowBridge(nn.Module):
     def from_pretrained(cls, cv2_dir: str | Path, device: torch.device | str = "cuda:0", freeze_decoder: bool = True) -> "CosyVoice2Z32FlowBridge":
         cv2_dir = Path(cv2_dir)
         with open(cv2_dir / "cosyvoice2.yaml") as f:
-            configs = load_hyperpyyaml(f, overrides={"qwen_pretrain_path": str(cv2_dir / "CosyVoice-BlankEN")})
+            configs = load_hyperpyyaml(f, overrides={"llm": None, "hift": None})
         flow = configs["flow"]
         flow.load_state_dict(torch.load(cv2_dir / "flow.pt", map_location="cpu", weights_only=True), strict=True)
         return cls(flow, freeze_decoder=freeze_decoder).to(device)
