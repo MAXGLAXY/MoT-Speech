@@ -32,7 +32,7 @@ Instead of full-parameter fine-tuning over discrete speech tokens (which causes 
 ## Repository Structure
 
 ```text
-CosyVoice-upstream/
+MoT-Speech/
 ├── webui_mot.py                  # Bilingual Streaming TTS & Think-and-Speak Gradio WebUI
 ├── requirements_mot.txt          # Python dependencies for MoT-Speech
 ├── cosyvoice/
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 pip install -r requirements_mot.txt
 ```
 
-Expected workspace layout (relative to project root `ROOT`, one level above `CosyVoice-upstream/`):
+Expected workspace layout (relative to project root `ROOT`, one level above `MoT-Speech/`):
 
 - `pretrained_models/CosyVoice2-0.5B/` (frozen Flow + HiFi-GAN + CAM++)
 - `pretrained_models/Qwen2.5-0.5B-Instruct/` (frozen text LLM backbone)
@@ -85,16 +85,16 @@ Expected workspace layout (relative to project root `ROOT`, one level above `Cos
 
 ```bash
 cd /path/to/cosyvoice2-speed
-CUDA_VISIBLE_DEVICES=1 PYTHONPATH=CosyVoice-upstream \
-  python CosyVoice-upstream/webui_mot.py --host 0.0.0.0 --port 7860
+CUDA_VISIBLE_DEVICES=1 PYTHONPATH=MoT-Speech \
+  python MoT-Speech/webui_mot.py --host 0.0.0.0 --port 7860
 ```
 
 ### 3. Run Evaluation Suites
 
 ```bash
 cd /path/to/cosyvoice2-speed
-CUDA_VISIBLE_DEVICES=1 PYTHONPATH=CosyVoice-upstream \
-  python CosyVoice-upstream/tools/eval_step57_final_suite.py
+CUDA_VISIBLE_DEVICES=1 PYTHONPATH=MoT-Speech \
+  python MoT-Speech/tools/eval_step57_final_suite.py
 ```
 
 ---
