@@ -38,10 +38,10 @@ import torch.nn.functional as F
 import torchaudio
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 from tools.eval_text_forgetting import eval_mc, eval_wikitext2_ppl
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY, load_wav_mono
@@ -50,7 +50,7 @@ ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 LM_CKPT = ROOT / "runs/mot-v1/phase2-1b-prompt-xattn-2ep/best.pt"
 ADAPTER_CKPT = ROOT / "runs/mot-v1/p0_a1_100h/run_100h_25k/best.pt"
 QWEN_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 VAE128_CKPT = ROOT / "runs/mimi-vae/mimi-vae-128d-v1/last.pt"
 MIMI_DIR = ROOT / "pretrained_models/mimi"
 
@@ -301,8 +301,8 @@ def nanmean_safe(vals: list[float]) -> float:
 # PART 4.2a: TN-Free / Hard-Text Complex Semantic Reading
 # ==============================================================================
 def run_42a(out_dir: Path, device: torch.device, smoke: bool = False) -> dict:
-    from cosyvoice.cli.cosyvoice import CosyVoice2
-    from cosyvoice.utils.common import set_all_random_seed
+    from mot_speech.cli.cosyvoice import CosyVoice2
+    from mot_speech.utils.common import set_all_random_seed
 
     sub_dir = out_dir / "42a_tn_free"
     sub_dir.mkdir(parents=True, exist_ok=True)

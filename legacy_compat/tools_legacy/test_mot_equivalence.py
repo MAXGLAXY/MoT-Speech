@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import torch
 
-from cosyvoice.llm.mot_continuous_lm import MoTContinuousConfig, load_pretrained_mot_continuous_lm
-from cosyvoice.llm.qwen25_continuous_lm import Qwen25ContinuousConfig, load_pretrained_qwen25_continuous_lm
+from mot_speech.llm.mot_continuous_lm import MoTContinuousConfig, load_pretrained_mot_continuous_lm
+from mot_speech.llm.qwen25_continuous_lm import Qwen25ContinuousConfig, load_pretrained_qwen25_continuous_lm
 
 
 def main() -> None:

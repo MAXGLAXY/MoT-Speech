@@ -19,16 +19,16 @@ import torch
 import torchaudio
 import whisper
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel, load_cosyvoice2_hift
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel, load_cosyvoice2_hift
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 from tools.bench_compile_rtf import StaticCUDAGraphDecoder, generate_latents_cudagraph
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 WHISPER_DIR = Path("/home/guozhengwei/projects/DiTReducio/checkpoints/eval/faster-whisper-large-v3")

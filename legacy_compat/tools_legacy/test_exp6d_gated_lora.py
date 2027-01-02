@@ -9,14 +9,14 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM
 
-from cosyvoice.llm.mot_continuous_lm import (
+from mot_speech.llm.mot_continuous_lm import (
     ALL_LORA_TARGETS,
     MoTContinuousConfig,
     load_lora_into_mot_state,
     load_pretrained_mot_continuous_lm,
 )
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 BASE_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"

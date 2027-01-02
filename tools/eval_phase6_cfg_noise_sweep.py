@@ -24,8 +24,8 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.eval_paired_bootstrap_wavlm import paired_boot
 from tools.eval_phase6_prompt_trim import edge_silence_ms, first_active_offset_ms
@@ -34,7 +34,7 @@ from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY
 from tools.run_zh_q1q2_gate import compute_cer, normalize_zh_chars
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 ZH_DIR = ROOT / "runs/mot-v2-bilingual/data_phase1"

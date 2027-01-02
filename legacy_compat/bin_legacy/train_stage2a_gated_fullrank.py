@@ -15,11 +15,11 @@ from pathlib import Path
 import torch
 from torch.utils.data import ConcatDataset, DataLoader
 
-from cosyvoice.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
-from cosyvoice.dataset.bucket_sampler import LengthBucketBatchSampler
-from cosyvoice.bin.train_qwen25_continuous import batch_to_qwen25_inputs, probe_checkpoint
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.llm.gated_full_rank import upgrade_mot_to_gated_fullrank
+from mot_speech.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
+from mot_speech.dataset.bucket_sampler import LengthBucketBatchSampler
+from mot_speech.bin.train_qwen25_continuous import batch_to_qwen25_inputs, probe_checkpoint
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.llm.gated_full_rank import upgrade_mot_to_gated_fullrank
 
 
 def parse_args() -> argparse.Namespace:

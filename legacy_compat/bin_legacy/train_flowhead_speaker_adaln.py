@@ -19,11 +19,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import ConcatDataset, DataLoader
 
-from cosyvoice.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
-from cosyvoice.bin.train_qwen25_continuous import batch_to_qwen25_inputs
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.dataset.bucket_sampler import LengthBucketBatchSampler
-from cosyvoice.llm.speaker_flow_head import SpeakerAdaLNFlowMLPHead
+from mot_speech.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
+from mot_speech.bin.train_qwen25_continuous import batch_to_qwen25_inputs
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.dataset.bucket_sampler import LengthBucketBatchSampler
+from mot_speech.llm.speaker_flow_head import SpeakerAdaLNFlowMLPHead
 
 
 def parse_args() -> argparse.Namespace:

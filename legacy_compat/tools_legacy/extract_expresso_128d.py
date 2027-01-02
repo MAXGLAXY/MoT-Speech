@@ -14,7 +14,7 @@ if str(_REPO) not in sys.path:
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.codec.mimi_vae import load_mimi_vae
+from mot_speech.codec.mimi_vae import load_mimi_vae
 from tools.run_phase4_2_llm_probes import EXPRESSO_DEV, MIMI_DIR, ROOT, SR, VAE128_CKPT, load_wav_1d
 
 EXPRESSO_TRAIN = ROOT / "runs/mot-v1/manifests/phase1_expresso_train.json"

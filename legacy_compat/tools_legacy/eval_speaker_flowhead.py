@@ -14,11 +14,11 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.mimi_vae_v2 import load_mimi_vae_v2
-from cosyvoice.llm.speaker_flow_head import load_speaker_flowhead_lm
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.mimi_vae_v2 import load_mimi_vae_v2
+from mot_speech.llm.speaker_flow_head import load_speaker_flowhead_lm
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 from tools.eval_stage0_fsu import paired_bootstrap_wer
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
@@ -26,7 +26,7 @@ MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 MIMI_DIR = ROOT / "pretrained_models/mimi"
 V1_CKPT = ROOT / "runs/mimi-vae/mimi-vae-32d-v1/last.pt"
 VAE_CKPT = ROOT / "runs/mimi-vae/mimi-vae-32d-v2-dec/last.pt"
-CAMPPLUS = ROOT / "pretrained_models/CosyVoice2-0.5B/campplus.onnx"
+CAMPPLUS = ROOT / "pretrained_models/acoustic_backend/campplus.onnx"
 WHISPER_DIR = Path("/home/guozhengwei/projects/DiTReducio/checkpoints/eval/faster-whisper-large-v3")
 WHISPER_PY = "/home/guozhengwei/projects/DiTReducio/.venv/bin/python"
 SR = 24000

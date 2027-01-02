@@ -37,16 +37,16 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.codec.mel_hift import load_cosyvoice2_hift
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.mel_hift import load_cosyvoice2_hift
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY
 from tools.run_zh_q1q2_gate import compare_tone_contours, compute_cer, load_wav_1d, nanmean_round, transcribe_batch_faster_whisper_zh
 from tools.train_and_eval_p0_a0_1 import eval_adapter_split
 from tools.train_and_eval_p0_a1 import collate_batch_capped
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 LOCKED_EN_A1_CKPT = ROOT / "runs/mot-v1/p0_a1_100h/run_100h_25k/best.pt"
 EN_TRAIN_CACHE = ROOT / "runs/mot-v1/p0_a1_100h/train_100h_cache.pt"

@@ -19,10 +19,10 @@ import torch.nn.functional as F
 import torchaudio
 from huggingface_hub import HfApi, hf_hub_download
 
-from cosyvoice.codec.mimi_vae import HOP, SR, load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.codec.audio_losses import MultiScaleMel
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.codec.mimi_vae import HOP, SR, load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.audio_losses import MultiScaleMel
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 DATASETS = Path("/home/guozhengwei/datasets")
@@ -34,7 +34,7 @@ MAN_DIR = ROOT / "runs/mot-v1/manifests"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 V2_CKPT = ROOT / "runs/mimi-vae/mimi-vae-32d-v2-dec/last.pt"
 MIMI_DIR = ROOT / "pretrained_models/mimi"
-CAMPPLUS = ROOT / "pretrained_models/CosyVoice2-0.5B/campplus.onnx"
+CAMPPLUS = ROOT / "pretrained_models/acoustic_backend/campplus.onnx"
 WHISPER_DIR = Path("/home/guozhengwei/projects/DiTReducio/checkpoints/eval/faster-whisper-large-v3")
 WHISPER_PY = "/home/guozhengwei/projects/DiTReducio/.venv/bin/python"
 

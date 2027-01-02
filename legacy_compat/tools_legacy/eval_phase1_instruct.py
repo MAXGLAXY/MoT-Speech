@@ -20,11 +20,11 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.mimi_vae import SR, load_mimi_vae
-from cosyvoice.llm.phase1_deworded_prompts import EXPRESSO_TEMPLATES, tokenize_phase1_pair
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.mimi_vae import SR, load_mimi_vae
+from mot_speech.llm.phase1_deworded_prompts import EXPRESSO_TEMPLATES, tokenize_phase1_pair
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 
 CORE_STYLES = ("default", "whisper", "happy", "sad", "laughing", "confused", "enunciated", "emphasis")
 STOPWORDS = {"the", "a", "an", "in", "on", "at", "of", "to", "for", "and", "or", "is", "are", "was", "were", "your", "you", "with", "by", "from", "that", "this", "into", "over", "as", "it", "its", "be", "has", "have", "had"}

@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.cli.qwen25_continuous_tts import load_qwen25_lm_from_ckpt
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.cli.qwen25_continuous_tts import load_qwen25_lm_from_ckpt
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
 

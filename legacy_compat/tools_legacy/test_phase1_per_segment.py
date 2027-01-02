@@ -9,9 +9,9 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM
 
-from cosyvoice.bin.train_phase1_instruct import Phase1InstructDataset, collate_phase1
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.llm.phase1_deworded_prompts import (
+from mot_speech.bin.train_phase1_instruct import Phase1InstructDataset, collate_phase1
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.llm.phase1_deworded_prompts import (
     EXPRESSO_TEMPLATES,
     tokenize_phase1_pair,
     verify_all_prompts_deworded,

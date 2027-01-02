@@ -29,11 +29,11 @@ import torchaudio
 from torch.utils.data import DataLoader, Dataset
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP, SR
-from cosyvoice.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.codec.audio_losses import MultiScaleMel, multi_res_stft
-from cosyvoice.dataset.bucket_sampler import SecondsBucketSampler
+from mot_speech.codec.mimi_vae import HOP, SR
+from mot_speech.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.audio_losses import MultiScaleMel, multi_res_stft
+from mot_speech.dataset.bucket_sampler import SecondsBucketSampler
 
 
 def parse_args() -> argparse.Namespace:

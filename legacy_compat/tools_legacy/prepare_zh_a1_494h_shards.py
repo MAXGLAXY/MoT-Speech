@@ -34,9 +34,9 @@ import torchaudio
 import whisper
 from torch.nn.utils.rnn import pad_sequence
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 from tools.prepare_zh_phase1_cache import load_audio_24k_1d, make_fast_s3_session
 from tools.run_phase4_2_llm_probes import CV2_DIR, ROOT, SR
 MODEL_DIR = ROOT / 'pretrained_models/Qwen2.5-0.5B-Instruct'

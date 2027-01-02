@@ -38,9 +38,9 @@ import torch.nn.functional as F
 import torchaudio
 import whisper
 
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 import concurrent.futures
 import onnxruntime as ort
 

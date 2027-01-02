@@ -23,9 +23,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 from tools.run_phase4_2_llm_probes import (
     ADAPTER_CKPT,
     CV2_DIR,

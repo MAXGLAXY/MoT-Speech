@@ -27,9 +27,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.llm.prosody_saln import DEFAULT_GOLDEN_LAYERS, StageB1Config, StageB1Model
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.llm.prosody_saln import DEFAULT_GOLDEN_LAYERS, StageB1Config, StageB1Model
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 LM_CKPT = ROOT / "runs/mot-v1/phase2-1b-prompt-xattn-2ep/best.pt"

@@ -21,13 +21,13 @@ import torch.nn.functional as F
 import torchaudio
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP, SR, load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.mimi_vae import HOP, SR, load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 MIMI_DIR = ROOT / "pretrained_models/mimi"
 V1_CKPT = ROOT / "runs/mimi-vae/mimi-vae-32d-v1/last.pt"
-CAMPPLUS = ROOT / "pretrained_models/CosyVoice2-0.5B/campplus.onnx"
+CAMPPLUS = ROOT / "pretrained_models/acoustic_backend/campplus.onnx"
 DEV_JSON = ROOT / "runs/mot-v1/benchmarks/dev200.json"
 
 

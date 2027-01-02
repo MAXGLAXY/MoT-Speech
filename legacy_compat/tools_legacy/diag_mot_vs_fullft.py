@@ -10,9 +10,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.cli.qwen25_continuous_tts import load_qwen25_lm_from_ckpt
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.cli.qwen25_continuous_tts import load_qwen25_lm_from_ckpt
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 
 
 def ridge_fit_eval(X_tr: torch.Tensor, Y_tr: torch.Tensor, X_te: torch.Tensor, Y_te: torch.Tensor, lam: float = 1.0) -> tuple[float, float]:

@@ -31,11 +31,11 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.llm.prosody_saln import StageB1Config, StageB1Model
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.llm.prosody_saln import StageB1Config, StageB1Model
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY
 from tools.run_phase4_2_llm_probes import (

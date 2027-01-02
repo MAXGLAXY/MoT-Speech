@@ -17,13 +17,13 @@ from pathlib import Path
 import soundfile as sf
 import torch
 
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.codec.mel_hift import load_cosyvoice2_hift
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.mel_hift import load_cosyvoice2_hift
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.run_p0_a0_0_oracle import eval_wavs_and_save_summary
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 SR = 24000
 

@@ -22,12 +22,12 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache, SR
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.codec.mel_hift import load_cosyvoice2_hift
-from cosyvoice.llm.block_ar_lm import build_block_mot_from_ckpt, pack_z_blocks
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache, SR
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.mel_hift import load_cosyvoice2_hift
+from mot_speech.llm.block_ar_lm import build_block_mot_from_ckpt, pack_z_blocks
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.bench_compile_rtf import StaticCUDAGraphDecoder
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.eval_paired_bootstrap_wavlm import paired_boot

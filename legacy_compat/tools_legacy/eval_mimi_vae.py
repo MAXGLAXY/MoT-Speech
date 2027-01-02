@@ -21,10 +21,10 @@ import torch.nn.functional as F
 import torchaudio
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP, SR, load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.codec.audio_losses import MultiScaleMel
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.codec.mimi_vae import HOP, SR, load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.audio_losses import MultiScaleMel
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 
 
 def parse_args() -> argparse.Namespace:

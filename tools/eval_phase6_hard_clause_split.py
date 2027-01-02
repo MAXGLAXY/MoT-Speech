@@ -23,10 +23,10 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_goal5_think_and_speak_ab import (
     _edge_sil_ms,
     _first_active_offset_ms,

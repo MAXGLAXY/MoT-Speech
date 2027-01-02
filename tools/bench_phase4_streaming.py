@@ -20,12 +20,12 @@ import numpy as np
 import soundfile as sf
 import torch
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.run_p0_a0_0_oracle import eval_wavs_and_save_summary
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 

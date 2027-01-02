@@ -24,11 +24,11 @@ if str(_REPO) not in sys.path:
 
 import torch
 
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
 from tools.train_and_eval_p0_a1 import collate_batch_capped
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 EN_TRAIN_CACHE = ROOT / "runs/mot-v1/p0_a1_100h/train_100h_cache.pt"
 P2_DIR = ROOT / "runs/mot-v2-bilingual/data_phase2"
 DEFAULT_WARM_CKPT = ROOT / "runs/mot-v2-bilingual/a1_bilingual_200h/best.pt"

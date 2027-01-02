@@ -25,8 +25,8 @@ if str(_REPO) not in sys.path:
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.prepare_zh_phase1_cache import (
     EMILIA_SHARD_DIR,
     EN_A1_CACHE,

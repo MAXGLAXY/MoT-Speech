@@ -15,9 +15,9 @@ import torch
 import torchaudio
 
 import torch.nn.functional as F
-from cosyvoice.codec.mimi_vae import HOP, load_mimi_vae
-from cosyvoice.codec.mimi_vae_v2 import load_mimi_vae_v2
-from cosyvoice.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
+from mot_speech.codec.mimi_vae import HOP, load_mimi_vae
+from mot_speech.codec.mimi_vae_v2 import load_mimi_vae_v2
+from mot_speech.utils.wer_eval import compute_sdi, normalize_wer_text, transcribe_batch_faster_whisper
 from tools.probe_32d_vs_512d_h1_h2 import fit_ridge_torch, r2_and_cos
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"

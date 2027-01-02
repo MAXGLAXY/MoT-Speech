@@ -17,7 +17,7 @@ import torch.nn.functional as F
 import torchaudio
 from torch.utils.data import DataLoader, Dataset
 
-from cosyvoice.codec.mimi_vae import HOP, SR, load_mimi_vae
+from mot_speech.codec.mimi_vae import HOP, SR, load_mimi_vae
 
 
 def parse_args() -> argparse.Namespace:

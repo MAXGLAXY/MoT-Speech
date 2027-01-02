@@ -27,11 +27,11 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP
-from cosyvoice.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
-from cosyvoice.utils.speaker_utils import CampplusExtractor
-from cosyvoice.codec.audio_losses import MultiScaleMel
-from cosyvoice.dataset.bucket_sampler import SecondsBucketSampler
+from mot_speech.codec.mimi_vae import HOP
+from mot_speech.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
+from mot_speech.utils.speaker_utils import CampplusExtractor
+from mot_speech.codec.audio_losses import MultiScaleMel
+from mot_speech.dataset.bucket_sampler import SecondsBucketSampler
 from tools.train_mimi_vae_v2 import (
     WavOnlyDataset,
     collate_wavs,

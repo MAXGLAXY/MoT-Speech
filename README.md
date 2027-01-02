@@ -38,7 +38,7 @@ MoT-Speech/
 ├── cosyvoice/
 │   ├── cli/
 │   │   ├── mot_streaming_tts.py  # Core Quality-Tier / Fast-Tier streaming inference engine
-│   │   └── cosyvoice.py          # Upstream CosyVoice inference wrapper
+│   │   └── mot_speech.py          # Upstream CosyVoice inference wrapper
 │   ├── bin/                      # Core training & export entrypoints (incl. train_mot_continuous.py)
 │   ├── flow/                     # Causal flow-matching modules
 │   ├── hifigan/                  # HiFi-GAN vocoder
@@ -72,7 +72,7 @@ pip install -r requirements_mot.txt
 
 Expected workspace layout (relative to project root `ROOT`, one level above `MoT-Speech/`):
 
-- `pretrained_models/CosyVoice2-0.5B/` (frozen Flow + HiFi-GAN + CAM++)
+- `pretrained_models/acoustic_backend/` (frozen Flow + HiFi-GAN + CAM++)
 - `pretrained_models/Qwen2.5-0.5B-Instruct/` (frozen text LLM backbone)
 - `pretrained_models/mimi/` (Kyutai Mimi encoder)
 - `runs/mimi-vae/mimi-vae-128d-v1/last.pt` (128-dim continuous latent VAE)

@@ -20,15 +20,15 @@ import torch
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 from transformers import AutoTokenizer, Qwen2Config, Qwen2Model
 
-from cosyvoice.llm.block_ar_lm import BlockMoTContinuousLM
-from cosyvoice.llm.mot_continuous_lm import MoTContinuousConfig
+from mot_speech.llm.block_ar_lm import BlockMoTContinuousLM
+from mot_speech.llm.mot_continuous_lm import MoTContinuousConfig
 from tools.train_bilingual_mot_lm import (
     BilingualPairDataset,
     batch_to_qwen25_inputs,
     make_infinite_loader,
     verify_lora_off_exact,
 )
-from cosyvoice.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
+from mot_speech.bin.train_continuous_lm import ContinuousPairDataset, collate_continuous_pairs, estimate_continuous_costs
 
 
 @torch.no_grad()

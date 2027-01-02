@@ -25,7 +25,7 @@ def load_causal_lm(mode: str, base_dir: Path, ckpt_path: Path | None, device: to
         assert ckpt_path is not None
         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
         sd = ckpt["model"] if "model" in ckpt else ckpt
-        from cosyvoice.llm.mot_continuous_lm import export_merged_text_state_dict
+        from mot_speech.llm.mot_continuous_lm import export_merged_text_state_dict
         txt_sd = export_merged_text_state_dict(sd, ckpt.get("config", {}), merge_lora=(mode == "mot"))
         lm.model.load_state_dict(txt_sd, strict=True)
     lm.to(device).eval()
@@ -140,10 +140,10 @@ def main() -> None:
     if args.mode == "mot_lora_off" and args.checkpoint is not None:
         _ckpt_meta = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
         if "block_mode" in _ckpt_meta:
-            from cosyvoice.llm.block_ar_lm import build_block_mot_from_ckpt
+            from mot_speech.llm.block_ar_lm import build_block_mot_from_ckpt
             live_mot, _ = build_block_mot_from_ckpt(str(args.checkpoint), str(args.base_dir), device, "fp32")
         else:
-            from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+            from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
             live_mot, _ = load_mot_lm_from_ckpt(args.checkpoint, args.base_dir, str(device), "fp32")
         del _ckpt_meta
         live_diff = 0.0

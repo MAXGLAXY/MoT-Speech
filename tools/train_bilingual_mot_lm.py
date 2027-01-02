@@ -20,15 +20,15 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import torch
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 
-from cosyvoice.bin.train_continuous_lm import (
+from mot_speech.bin.train_continuous_lm import (
     ContinuousPairDataset,
     collate_continuous_pairs,
     estimate_continuous_costs,
     save_ckpt,
 )
-from cosyvoice.bin.train_qwen25_continuous import batch_to_qwen25_inputs, probe_checkpoint
-from cosyvoice.dataset.bucket_sampler import LengthBucketBatchSampler
-from cosyvoice.llm.mot_continuous_lm import (
+from mot_speech.bin.train_qwen25_continuous import batch_to_qwen25_inputs, probe_checkpoint
+from mot_speech.dataset.bucket_sampler import LengthBucketBatchSampler
+from mot_speech.llm.mot_continuous_lm import (
     MoTContinuousConfig,
     load_lora_into_mot_state,
     load_pretrained_mot_continuous_lm,

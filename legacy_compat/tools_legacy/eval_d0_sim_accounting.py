@@ -17,8 +17,8 @@ import torch
 import torchaudio
 from transformers import MimiModel
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.mimi_vae_v2 import load_mimi_vae_v2
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.mimi_vae_v2 import load_mimi_vae_v2
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"

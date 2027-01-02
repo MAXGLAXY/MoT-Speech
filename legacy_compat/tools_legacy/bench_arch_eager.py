@@ -24,9 +24,9 @@ import torch.nn.functional as F
 from transformers import Qwen2Config, Qwen2Model
 from transformers.cache_utils import DynamicCache
 
-from cosyvoice.codec.dac_backend import DACBackend
-from cosyvoice.llm.dac_lm import DACSpeechLM
-from cosyvoice.llm.dac_nar import DACNARRefiner
+from mot_speech.codec.dac_backend import DACBackend
+from mot_speech.llm.dac_lm import DACSpeechLM
+from mot_speech.llm.dac_nar import DACNARRefiner
 
 
 def build_qwen2(model_dir: Path, attn_impl: str = "sdpa") -> Qwen2Model:
@@ -284,7 +284,7 @@ def main():
     parser.add_argument("--config", type=Path,
                         default=Path("examples/libritts/cosyvoice2/conf/cosyvoice2_dac_e2b.yaml"))
     parser.add_argument("--model-dir", type=Path,
-                        default=Path("../pretrained_models/CosyVoice2-0.5B"))
+                        default=Path("../pretrained_models/acoustic_backend"))
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--dtype", choices=("fp32", "fp16"), default="fp32")
     parser.add_argument("--frames", type=int, default=300, help="Target DAC frames (300 = 4.00s at 75Hz).")

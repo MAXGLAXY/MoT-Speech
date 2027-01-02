@@ -26,8 +26,8 @@ import torchaudio
 from torch.utils.data import DataLoader, Dataset
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP, SR
-from cosyvoice.codec.mimi_vae_v2_prompt import (
+from mot_speech.codec.mimi_vae import HOP, SR
+from mot_speech.codec.mimi_vae_v2_prompt import (
     MimiVAEV2Prompt,
     MimiVAEV2PromptConfig,
     compute_prompt_rvq32_stats,

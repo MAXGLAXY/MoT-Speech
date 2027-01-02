@@ -40,11 +40,11 @@ import torch.nn.functional as F
 import torchaudio
 import whisper
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel, load_cosyvoice2_hift
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel, load_cosyvoice2_hift
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY, make_s3_session
 from tools.run_phase4_2_llm_probes import (
     ADAPTER_CKPT,

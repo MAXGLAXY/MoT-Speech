@@ -24,12 +24,12 @@ import torch
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader, Dataset
 
-from cosyvoice.llm.mot_continuous_lm import (
+from mot_speech.llm.mot_continuous_lm import (
     MoTContinuousConfig,
     load_lora_into_mot_state,
     load_pretrained_mot_continuous_lm,
 )
-from cosyvoice.llm.phase1_deworded_prompts import (
+from mot_speech.llm.phase1_deworded_prompts import (
     EXPRESSO_TEMPLATES,
     PARLER_TEMPLATES,
     map_parler_to_bucket,

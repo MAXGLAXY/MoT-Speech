@@ -34,10 +34,10 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY
 from tools.run_phase4_2_llm_probes import (
@@ -110,7 +110,7 @@ def audit_wetext_on_hard30(utts: dict, pairs: list[dict], hard_indices: list[int
     try:
         from wetext import Normalizer as ZhEnNormalizer
         import inflect
-        from cosyvoice.utils.frontend_utils import spell_out_number
+        from mot_speech.utils.frontend_utils import spell_out_number
         en_tn = ZhEnNormalizer(lang="en", operator="tn")
         inf_p = inflect.engine()
         diffs = []

@@ -12,9 +12,9 @@ import torch.nn.functional as F
 import torchaudio
 from transformers import MimiModel
 
-from cosyvoice.codec.mimi_vae import HOP, SR, load_mimi_vae
-from cosyvoice.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
-from cosyvoice.codec.audio_losses import MultiScaleMel, multi_res_stft
+from mot_speech.codec.mimi_vae import HOP, SR, load_mimi_vae
+from mot_speech.codec.mimi_vae_v2 import MimiVAEV2, MimiVAEV2Config
+from mot_speech.codec.audio_losses import MultiScaleMel, multi_res_stft
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
 MIMI_DIR = ROOT / "pretrained_models/mimi"

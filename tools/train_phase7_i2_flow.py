@@ -27,8 +27,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from cosyvoice.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
-from cosyvoice.utils.mask import make_pad_mask
+from mot_speech.codec.cosyvoice2_z128_flow import CosyVoice2Z128FlowBridge
+from mot_speech.utils.mask import make_pad_mask
 from tools.train_and_eval_bilingual_a1 import (
     CV2_DIR,
     EN_TRAIN_CACHE,

@@ -25,12 +25,12 @@ import torch.nn.functional as F
 import torchaudio
 from aiohttp import web
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache, SR
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.llm.block_ar_lm import pack_z_blocks
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, PromptCache, SR
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.llm.block_ar_lm import pack_z_blocks
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_goal5_think_and_speak_ab import _PUNCT_STRIP, _clause_split_ready, _safe_trim_and_fade
 from tools.eval_phase6_hard_clause_split import split_zh_clauses
 from tools.eval_phase7_i1_block_ar import BlockStreamingTTS

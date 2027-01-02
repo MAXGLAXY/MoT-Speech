@@ -23,8 +23,8 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.eval_paired_bootstrap_wavlm import paired_boot
 from tools.eval_phase6_a1_494h_gate import utt_errs_pct

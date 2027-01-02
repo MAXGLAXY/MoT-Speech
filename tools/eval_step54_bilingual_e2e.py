@@ -26,16 +26,16 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from cosyvoice.cli.mot_streaming_tts import MoTStreamingTTS, SR
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.codec.mimi_vae import load_mimi_vae
-from cosyvoice.utils.speaker_utils import CampplusExtractor
+from mot_speech.cli.mot_streaming_tts import MoTStreamingTTS, SR
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.codec.mimi_vae import load_mimi_vae
+from mot_speech.utils.speaker_utils import CampplusExtractor
 from tools.eval_asr_wer import transcribe_batch_faster_whisper
 from tools.run_p0_a0_0_oracle import WHISPER_DIR, WHISPER_PY
 from tools.run_zh_q1q2_gate import compare_tone_contours, compute_cer, load_wav_1d, nanmean_round
 
 ROOT = Path("/home/guozhengwei/projects/cosyvoice2-speed")
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 MIMI_DIR = ROOT / "pretrained_models/mimi"
 VAE128_CKPT = ROOT / "runs/mimi-vae/mimi-vae-128d-v1/last.pt"

@@ -19,13 +19,13 @@ import torch
 import torchaudio
 import whisper
 
-from cosyvoice.cli.mot_continuous_tts import load_mot_lm_from_ckpt
-from cosyvoice.codec.mel_hift import extract_cosyvoice2_mel
-from cosyvoice.llm.qwen25_continuous_lm import tokenize_text_pair
+from mot_speech.cli.mot_continuous_tts import load_mot_lm_from_ckpt
+from mot_speech.codec.mel_hift import extract_cosyvoice2_mel
+from mot_speech.llm.qwen25_continuous_lm import tokenize_text_pair
 from tools.run_p0_a0_0_oracle import load_wav_mono, make_s3_session
 
 ROOT = Path.home() / "projects/cosyvoice2-speed"
-CV2_DIR = ROOT / "pretrained_models/CosyVoice2-0.5B"
+CV2_DIR = ROOT / "pretrained_models/acoustic_backend"
 MODEL_DIR = ROOT / "pretrained_models/Qwen2.5-0.5B-Instruct"
 BENCH_DIR = ROOT / "runs/mot-v1/benchmarks"
 
